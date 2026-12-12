@@ -1,5 +1,9 @@
 # Auto Pricing para Parkitect
 
+![Compatible con multijugador. Actualmente en beta.](assets/multiplayer-beta.png)
+
+La compatibilidad multijugador está en beta. Solo el anfitrión necesita activar Auto Pricing. Los invitados pueden entrar con el juego base.
+
 El mod ajusta automáticamente los precios de las atracciones y los productos según la valoración de los visitantes, y te deja elegir en cualquier momento si todo el parque prioriza el **dinero** o el **rating**. Usa español cuando Parkitect está en español e inglés para los demás idiomas. [English](README.md).
 
 ## Un día en el parque
@@ -44,6 +48,7 @@ El ajuste automático está activado por defecto, en modo Dinero. Los ajustes ge
 
 ## Cambios
 
+- **1.4.0:** el anfitrión puede usar Auto Pricing en multijugador. Los invitados reciben los cambios de precio a través del juego.
 - **1.3.0:** nuevo panel **Dinero / Rating / Apagado** para todo el parque, movible y recordado por partida; el modo Rating sigue las metas de nota del escenario; el interruptor junto a cada precio ahora solo afecta a ese precio; textos de ayuda sencillos en español e inglés; el nivel de precio baja hasta 0,50.
 - **1.2.1:** si el mod está instalado dos veces (Workshop y carpeta Mods) solo actúa una copia; capturas renovadas.
 - **1.2.0:** primera versión pública.
@@ -68,6 +73,10 @@ Las capturas son del juego; la portada fue creada con IA.
 
 ## Cálculo y límites
 
-Por defecto calcula cada 20 segundos reales. Usa la mediana del valor de los visitantes interesados multiplicada por el nivel de precio (el de los ajustes en Dinero, 0,75 o menos en Rating) y un límite basado en un percentil inferior; redondea a 0,10 y suaviza cambios pequeños. Si hay menos de cinco muestras, estima atracciones por su emoción y deja sin cambiar los productos. Respeta los escenarios con atracciones o productos gratis. El coste mínimo de un producto puede superar el límite estimado, por lo que el porcentaje de rechazo es orientativo. Puede moderar precios de atracciones cuando se cobra entrada. No se ha comprobado la compatibilidad con otros mods que modifiquen precios ni con multijugador.
+Por defecto calcula cada 20 segundos reales. Usa la mediana del valor de los visitantes interesados multiplicada por el nivel de precio (el de los ajustes en Dinero, 0,75 o menos en Rating) y un límite basado en un percentil inferior; redondea a 0,10 y suaviza cambios pequeños. Si hay menos de cinco muestras, estima atracciones por su emoción y deja sin cambiar los productos. Respeta los escenarios con atracciones o productos gratis. El coste mínimo de un producto puede superar el límite estimado, por lo que el porcentaje de rechazo es orientativo. Puede moderar precios de atracciones cuando se cobra entrada. No se ha comprobado la compatibilidad con otros mods que modifiquen precios.
 
 Los informes opcionales `informe.txt` e `historial.csv` quedan en `AutoPricing` y no se envían a ningún servidor. Para compilar (incluida la configuración `Beta`, que genera «Auto Pricing BETA» con otro identificador para probar sin tocar la versión publicada), reportar errores o contribuir consulta el [README en inglés](README.md). El código se ofrece bajo la licencia permisiva [0BSD](LICENSE); Parkitect y sus recursos pertenecen a sus respectivos titulares. Este es un mod no oficial.
+
+## Multijugador
+
+El anfitrión activa Auto Pricing en los ajustes de mods y controla el modo del parque y los interruptores individuales. Los invitados pueden entrar sin el mod y ven los cambios de precio a través del juego. También pueden editar precios con los controles normales de Parkitect. Para mantener un precio manual, el anfitrión puede apagar el ajuste automático de esa atracción o producto.

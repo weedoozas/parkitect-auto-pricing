@@ -36,10 +36,15 @@ namespace AutoPrecios
 			Texto.Elegir("Automatically adjusts ride and shop prices based on guest valuations.", "Ajusta automáticamente los precios de atracciones y tiendas según la valoración de los visitantes.");
 
 #if BETA
-		public override string getVersionNumber() => "1.3.0-beta.1";
+		public override string getVersionNumber() => "1.4.0-beta.1";
 #else
-		public override string getVersionNumber() => "1.3.0";
+		public override string getVersionNumber() => "1.4.0";
 #endif
+
+		public override bool isMultiplayerModeCompatible() => true;
+
+		// Las órdenes de precio ya forman parte del juego base. Solo el anfitrión instala el mod.
+		public override bool isRequiredByAllPlayersInMultiplayerMode() => false;
 
 		public override void onEnabled()
 		{
@@ -112,6 +117,31 @@ namespace AutoPrecios
 				return Texto.Elegir("medium-high", "medio-alto");
 			}
 			return Texto.Elegir("high", "alto");
+		}
+	}
+
+	internal static class AutoridadPrecios
+	{
+		public static bool puedeGestionar(CommandController comandos)
+		{
+			if (comandos == null)
+			{
+				return false;
+			}
+			if (!comandos.isInMultiplayerMode())
+			{
+				return true;
+			}
+
+			MultiplayerController partida = comandos.multiplayerController;
+			if (partida == null || !partida.gameRunning || partida.gameInterrupted || partida.isReplayMode)
+			{
+				return false;
+			}
+
+			NetworkState jugador = partida.ownState;
+			return jugador != null && jugador.isHost && jugador.isFullyJoined && jugador.isConnected
+				&& !jugador.desynced && jugador.player?.isMaster() == true;
 		}
 	}
 
@@ -213,10 +243,16 @@ namespace AutoPrecios
 				return;
 			}
 			GameController gc = GameController.Instance;
-			if (gc == null || gc.isLoadingGame || gc.park == null || CommandController.Instance == null)
+			if (gc == null || gc.isLoadingGame || gc.park == null)
 			{
 				// No tocar nada mientras el juego carga: reintentar con margen.
 				siguiente = Time.unscaledTime + ESPERA_INICIAL;
+				return;
+			}
+			CommandController comandos = CommandController.Instance;
+			if (!AutoridadPrecios.puedeGestionar(comandos))
+			{
+				siguiente = Time.unscaledTime + 1f;
 				return;
 			}
 			siguiente = Time.unscaledTime + Mathf.Max(5f, Ajustes.intervalo);
@@ -229,7 +265,7 @@ namespace AutoPrecios
 				}
 				if (Ajustes.atracciones && !gc.park.settings.freeRideEntranceFees)
 				{
-					ajustarAtracciones(gc.park);
+					ajustarAtracciones(gc.park, comandos);
 				}
 				if (Informe.activo)
 				{
@@ -237,7 +273,7 @@ namespace AutoPrecios
 				}
 				if (Ajustes.tiendas && !gc.park.settings.freeShopProducts)
 				{
-					ajustarTiendas(gc.park);
+					ajustarTiendas(gc.park, comandos);
 				}
 				if (Informe.activo)
 				{
@@ -250,7 +286,7 @@ namespace AutoPrecios
 			}
 		}
 
-		private void ajustarAtracciones(Park park)
+		private void ajustarAtracciones(Park park, CommandController comandos)
 		{
 			float nivel = nivelActual;
 			if (Ajustes.moderarConEntrada && park.parkInfo != null && park.parkInfo.parkEntranceFee > 0f)
@@ -304,12 +340,12 @@ namespace AutoPrecios
 				}
 				if (Mathf.Abs(precio - atraccion.entranceFee) >= CAMBIO_MINIMO)
 				{
-					CommandController.Instance.addCommand(new AttractionChangeEntranceFeeCommand(atraccion, precio));
+					comandos.addCommand(new AttractionChangeEntranceFeeCommand(atraccion, precio));
 				}
 			}
 		}
 
-		private void ajustarTiendas(Park park)
+		private void ajustarTiendas(Park park, CommandController comandos)
 		{
 			IList<Guest> visitantes = park.getGuests();
 			// Precio objetivo por producto (los sincronizados comparten precio en todo el parque).
@@ -375,7 +411,7 @@ namespace AutoPrecios
 					}
 					if (Mathf.Abs(precio - ps.price) >= CAMBIO_MINIMO)
 					{
-						CommandController.Instance.addCommand(new ShopChangeProductPriceCommand(tienda, producto, precio));
+						comandos.addCommand(new ShopChangeProductPriceCommand(tienda, producto, precio));
 					}
 				}
 			}

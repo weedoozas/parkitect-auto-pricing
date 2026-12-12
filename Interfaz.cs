@@ -62,6 +62,7 @@ namespace AutoPrecios
 
 		private static PanelParque panelParque;
 		private float siguiente;
+		private bool montada;
 
 		public static PanelParque panel => panelParque;
 
@@ -75,10 +76,17 @@ namespace AutoPrecios
 			GameController gc = GameController.Instance;
 			if (gc == null || gc.isLoadingGame || gc.park == null)
 			{
+				retirarControles();
 				return;
 			}
 			try
 			{
+				if (!AutoridadPrecios.puedeGestionar(CommandController.Instance))
+				{
+					retirarControles();
+					return;
+				}
+				montada = true;
 				asegurarPanel();
 				if (panelParque != null)
 				{
@@ -134,17 +142,29 @@ namespace AutoPrecios
 
 		private void OnDestroy()
 		{
+			retirarControles();
+		}
+
+		private void retirarControles()
+		{
+			if (!montada)
+			{
+				return;
+			}
+			montada = false;
 			if (panelParque != null)
 			{
+				panelParque.gameObject.SetActive(false);
 				Object.Destroy(panelParque.gameObject);
 				panelParque = null;
 			}
-			foreach (Interruptor interruptor in Object.FindObjectsOfType<Interruptor>())
+			Park parque = GameController.Instance != null ? GameController.Instance.park : null;
+			foreach (Interruptor interruptor in Object.FindObjectsOfType<Interruptor>(true))
 			{
+				interruptor.mostrar(false);
 				UIUnitInputField campo = interruptor.GetComponent<UIUnitInputField>();
-				if (campo != null && campo.inputField != null)
+				if (campo != null && campo.inputField != null && interruptor.clave != null)
 				{
-					Park parque = GameController.Instance != null ? GameController.Instance.park : null;
 					bool gratis = parque != null && (interruptor.clave.StartsWith("A:") ? parque.settings.freeRideEntranceFees : parque.settings.freeShopProducts);
 					campo.inputField.interactable = !gratis;
 				}
@@ -311,7 +331,8 @@ namespace AutoPrecios
 
 			public void alternar()
 			{
-				if (string.IsNullOrEmpty(clave) || Estado.modo == Estado.Modo.Apagado)
+				if (!AutoridadPrecios.puedeGestionar(CommandController.Instance)
+					|| string.IsNullOrEmpty(clave) || Estado.modo == Estado.Modo.Apagado)
 				{
 					return;
 				}
@@ -436,6 +457,10 @@ namespace AutoPrecios
 
 			public void elegir(Estado.Modo modo)
 			{
+				if (!AutoridadPrecios.puedeGestionar(CommandController.Instance))
+				{
+					return;
+				}
 				Estado.cambiarModo(modo);
 				Ajustador.ajustarPronto();
 				pintar();
