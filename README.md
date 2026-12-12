@@ -2,7 +2,7 @@
 
 ![Multiplayer compatible. Currently in beta.](assets/multiplayer-beta.png)
 
-Multiplayer support is currently in beta. Only the host needs to enable Auto Pricing. Guests can join with the base game.
+Multiplayer support is in beta. The host enables Auto Pricing in Mod Settings and creates the room as usual. The room’s **Required content** list is for mods everyone needs, so Auto Pricing is omitted. Guests can join with the base game.
 
 ![Auto Pricing cover](assets/cover.png)
 
@@ -83,6 +83,7 @@ Optional reports (`informe.txt` and `historial.csv`) are written to the `AutoPri
 
 ## Changes
 
+- **1.4.1.** The mod list and settings now explain why Auto Pricing is omitted from the multiplayer room’s Required content list.
 - **1.4.0:** the host can use Auto Pricing in multiplayer. Guests receive price updates through the game.
 - **1.3.0:** new park-wide **Money / Rating / Off** panel, movable and remembered per game; Rating mode follows the scenario's rating goals; the switch next to each price now only affects that price; plain-language tooltips in English and Spanish; the price level slider goes down to 0.50.
 - **1.2.1:** only one copy acts if the mod is installed twice (Workshop and Mods folder); refreshed screenshots.

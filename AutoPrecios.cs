@@ -32,13 +32,18 @@ namespace AutoPrecios
 		public override string getIdentifier() => "wezzz.autoprecios";
 #endif
 
+		private static string avisoMultijugador => Texto.Elegir(
+			"Multiplayer beta. The host enables Auto Pricing in Mod Settings.\nGuests can join without it, so it is omitted from Required content.\nCreate the room as usual.",
+			"Multijugador en beta. El anfitrión activa Auto Pricing en los ajustes de mods.\nLos invitados pueden entrar sin el mod, por eso no aparece en «Required content».\nCrea la sala normalmente.");
+
 		public override string getDescription() =>
-			Texto.Elegir("Automatically adjusts ride and shop prices based on guest valuations.", "Ajusta automáticamente los precios de atracciones y tiendas según la valoración de los visitantes.");
+			Texto.Elegir("Automatically adjusts ride and shop prices based on guest valuations.", "Ajusta automáticamente los precios de atracciones y tiendas según la valoración de los visitantes.")
+			+ "\n\n" + avisoMultijugador;
 
 #if BETA
-		public override string getVersionNumber() => "1.4.0-beta.1";
+		public override string getVersionNumber() => "1.4.1-beta.1";
 #else
-		public override string getVersionNumber() => "1.4.0";
+		public override string getVersionNumber() => "1.4.1";
 #endif
 
 		public override bool isMultiplayerModeCompatible() => true;
@@ -81,6 +86,8 @@ namespace AutoPrecios
 
 		public void onDrawSettingsUI()
 		{
+			GUILayout.Label(avisoMultijugador);
+			GUILayout.Space(8f);
 			Ajustes.atracciones = GUILayout.Toggle(Ajustes.atracciones, Texto.Elegir(" Adjust ride prices", " Ajustar atracciones"));
 			Ajustes.tiendas = GUILayout.Toggle(Ajustes.tiendas, Texto.Elegir(" Adjust shop product prices", " Ajustar productos de tiendas"));
 			Ajustes.noPerder = GUILayout.Toggle(Ajustes.noPerder, Texto.Elegir(" Never sell below cost", " Nunca vender por debajo del coste"));

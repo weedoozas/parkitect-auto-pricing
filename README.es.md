@@ -2,7 +2,7 @@
 
 ![Compatible con multijugador. Actualmente en beta.](assets/multiplayer-beta.png)
 
-La compatibilidad multijugador está en beta. Solo el anfitrión necesita activar Auto Pricing. Los invitados pueden entrar con el juego base.
+La compatibilidad multijugador está en beta. El anfitrión activa Auto Pricing en los ajustes de mods y crea la sala normalmente. La lista **Required content** muestra los mods que todos deben instalar, por eso Auto Pricing no aparece ahí. Los invitados pueden entrar con el juego base.
 
 El mod ajusta automáticamente los precios de las atracciones y los productos según la valoración de los visitantes, y te deja elegir en cualquier momento si todo el parque prioriza el **dinero** o el **rating**. Usa español cuando Parkitect está en español e inglés para los demás idiomas. [English](README.md).
 
@@ -48,6 +48,7 @@ El ajuste automático está activado por defecto, en modo Dinero. Los ajustes ge
 
 ## Cambios
 
+- **1.4.1.** La lista de mods y sus ajustes explican por qué Auto Pricing queda fuera de la lista Required content al crear una sala multijugador.
 - **1.4.0:** el anfitrión puede usar Auto Pricing en multijugador. Los invitados reciben los cambios de precio a través del juego.
 - **1.3.0:** nuevo panel **Dinero / Rating / Apagado** para todo el parque, movible y recordado por partida; el modo Rating sigue las metas de nota del escenario; el interruptor junto a cada precio ahora solo afecta a ese precio; textos de ayuda sencillos en español e inglés; el nivel de precio baja hasta 0,50.
 - **1.2.1:** si el mod está instalado dos veces (Workshop y carpeta Mods) solo actúa una copia; capturas renovadas.
